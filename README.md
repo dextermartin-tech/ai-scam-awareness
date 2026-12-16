@@ -29,7 +29,7 @@ Topics include voice cloning, deepfakes, phishing, business email compromise, fr
 
 ## Current features
 
-- Responsive presentation with a navy, teal and white palette, custom inline SVG artwork, and service icons
+- Responsive presentation using the FraudWise Canada palette: deep navy `#0B1728`, teal `#38BFA5`, white `#FFFFFF`, ice grey `#F2F6FA` and amber `#F3BD64`, with custom inline SVG artwork and service icons
 - Homepage navigation to Home, What We Do, Training Programs, Fraud Awareness Challenge, About and Contact
 - Prominent prototype-status notice, with planned programs clearly distinguished from available demonstrations
 - Plain-language overview of AI-enabled fraud risks and practical verification habits
