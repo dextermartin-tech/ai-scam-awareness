@@ -1,8 +1,8 @@
 # FraudWise Canada
 
-**AI fraud awareness and cybersecurity training for Canadian small businesses**
+**Practical AI fraud awareness education for Canadian small businesses**
 
-> **Status:** Educational prototype. The training services described on this site are planned offerings; paid courses are not currently available.
+> **Status:** FraudWise Canada is an early-stage educational prototype. Interactive fraud awareness scenarios are available for demonstration purposes. Structured training courses and paid services are in development and are not yet available.
 
 ## Project at a glance
 
@@ -29,21 +29,25 @@ Topics include voice cloning, deepfakes, phishing, business email compromise, fr
 
 ## Current features
 
-- Responsive, mobile-first presentation with navy, white and teal visual styling
-- Homepage navigation to What We Do, Our Services, the interactive scenarios and the contact page
+- Responsive presentation with a navy, teal and white palette, custom inline SVG artwork, and service icons
+- Homepage navigation to Home, What We Do, Training Programs, Fraud Awareness Challenge, About and Contact
+- Prominent prototype-status notice, with planned programs clearly distinguished from available demonstrations
 - Plain-language overview of AI-enabled fraud risks and practical verification habits
-- Six planned training-service cards, clearly labelled as planned offerings
+- Six planned training-program cards with distinct inline icons
 - Five interactive scenarios: CEO voice clone, changed supplier invoice, phishing email, deepfake video call and payroll-change request
-- Multiple-choice responses with immediate explanations and a practical prevention tip for every scenario
-- Scenario reset and next-scenario controls; the original urgent CEO transfer scenario is retained as the first scenario
+- Fictional, clearly labelled visual simulations; no active phishing links, credential collection or payroll/payment processing
+- Multiple-choice responses with immediate explanations, verification procedures and a practical prevention tip for every scenario
+- Scenario reset and progression controls, a five-scenario progress indicator, final score, personalized learning feedback and full challenge restart
+- About and three-step learning sections, independent Canadian government resources, and practical security habits
+- Contact details and site navigation preserved on both homepage and contact page
 - No accounts, payments, user data collection, database or third-party service dependencies
-- External links to the Canadian Centre for Cyber Security and Canadian Anti-Fraud Centre
+- External links to the Canadian Centre for Cyber Security and Canadian Anti-Fraud Centre, clearly identified as independent resources
 
 The contact link opens the visitor's email application. The website does not submit or store contact messages.
 
 ## Local preview and checks
 
-Open `index.html` directly in a browser, or serve the project root using any static HTTP server. The site has no package installation or build step. Test the homepage and `contact.html` at desktop and narrow mobile widths, and try each answer, reset and next-scenario control.
+Open `index.html` directly in a browser, or serve the project root using any static HTTP server. The site has no package installation or build step. Test the homepage and `contact.html` at desktop and narrow mobile widths. In the challenge, answer all five scenarios, review the final score and learning feedback, restart the challenge, and try the reset control. Keyboard navigation and reduced-motion preferences are supported.
 
 ## Cloudflare Pages
 

@@ -41,7 +41,7 @@
     .nav-links a:hover { color: var(--teal); }
     .nav-links .nav-cta { padding: 10px 14px; border: 1px solid #547084; border-radius: 999px; }
     .hero { overflow: hidden; color: white; background: radial-gradient(ellipse at 87% 14%, #1c5269 0, transparent 33%), linear-gradient(125deg, var(--navy), var(--navy-light)); }
-    .hero-inner { padding-block: clamp(68px, 10vw, 116px); }
+    .hero-inner { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(250px, .75fr); align-items: center; gap: clamp(28px, 6vw, 72px); padding-block: clamp(68px, 10vw, 116px); }
     .eyebrow { margin: 0 0 15px; color: #6be3ba; font-size: .78rem; font-weight: 800; letter-spacing: .13em; text-transform: uppercase; }
     h1, h2, h3, p { margin-top: 0; }
     h1 { max-width: 820px; margin-bottom: 20px; font-size: clamp(2.4rem, 6.3vw, 4.65rem); line-height: 1.04; letter-spacing: -.055em; }
@@ -50,9 +50,16 @@
     .hero-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
     .button { display: inline-flex; min-height: 48px; align-items: center; justify-content: center; gap: 8px; border: 0; border-radius: 10px; padding: 13px 19px; background: var(--teal); color: #092338; font: inherit; font-weight: 800; text-align: center; text-decoration: none; cursor: pointer; transition: background .16s ease, transform .16s ease; }
     .button:hover { transform: translateY(-1px); background: #83ebc6; }
+    .button:disabled { cursor: not-allowed; opacity: .58; transform: none; }
     .button-secondary { border: 1px solid #7d9aae; background: transparent; color: white; }
     .button-secondary:hover { background: #ffffff14; }
     .hero-note { margin: 17px 0 0; color: #b7cbdc; font-size: .86rem; }
+    .hero-art { width: 100%; max-width: 390px; justify-self: end; filter: drop-shadow(0 22px 45px #06111e66); }
+    .prototype-strip { border-bottom: 1px solid #dce7ed; padding-block: 18px; background: #f0f7f8; }
+    .prototype-strip-inner { display: flex; align-items: flex-start; gap: 14px; border-left: 4px solid #168466; padding: 3px 0 3px 16px; }
+    .prototype-strip strong { display: block; margin-bottom: 3px; color: #0c4038; }
+    .prototype-strip p { margin: 0; color: #344a5e; line-height: 1.55; }
+    .status-icon { flex: 0 0 auto; display: grid; width: 30px; height: 30px; place-items: center; border-radius: 50%; background: #d7f0e8; color: #0c6650; font-weight: 900; }
     .section { padding-block: clamp(56px, 8vw, 88px); }
     .section-tint { background: #eaf1f7; }
     .section-heading { max-width: 760px; margin-bottom: 30px; }
@@ -69,11 +76,41 @@
     .practice-card { position: relative; padding-top: 25px; }
     .practice-card::before { position: absolute; inset: 0 auto 0 0; width: 4px; border-radius: 17px 0 0 17px; background: var(--teal); content: ""; }
     .service-card { display: flex; flex-direction: column; align-items: flex-start; }
+    .service-icon { display: grid; width: 48px; height: 48px; place-items: center; border-radius: 14px; background: #e7f5f2; color: #126b57; }
+    .service-icon svg { width: 25px; height: 25px; }
+    .service-card .service-label { margin-top: auto; }
     .service-card .pill { margin-top: auto; }
     .service-card p { margin-bottom: 18px; }
     .section-title-row { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 16px; }
     .section-title-row .section-heading { margin-bottom: 22px; }
     .challenge-panel { border: 1px solid #dce6f0; border-radius: 22px; padding: clamp(20px, 4vw, 36px); background: #fff; box-shadow: 0 16px 42px #1a304012; }
+    .simulation { overflow: hidden; margin: 20px 0 18px; border: 1px solid #cbd9e2; border-radius: 15px; background: #f4f8fa; color: #20394c; }
+    .simulation-label { display: flex; align-items: center; gap: 8px; border-bottom: 1px solid #d5e0e7; padding: 10px 14px; background: #eaf1f5; color: #42586a; font-size: .76rem; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; }
+    .simulation-label::before { width: 8px; height: 8px; border-radius: 50%; background: #168466; content: ""; }
+    .sim-email { max-width: 680px; margin: 18px auto; border: 1px solid #d8e0e7; border-radius: 10px; background: #fff; box-shadow: 0 6px 20px #1422380a; }
+    .sim-email-head { display: flex; align-items: center; gap: 10px; border-bottom: 1px solid #e3e9ee; padding: 14px 16px; }
+    .sim-mail-icon { display: grid; width: 35px; height: 35px; flex: 0 0 auto; place-items: center; border-radius: 9px; background: #e8eefb; color: #26478b; font-weight: 850; }
+    .sim-email-head strong, .sim-email-head small { display: block; }
+    .sim-email-head small, .sim-meta { color: #617487; font-size: .83rem; }
+    .sim-email-body { padding: 16px; }
+    .sim-email-body p { margin: 0 0 11px; line-height: 1.55; }
+    .sim-email-body p:last-child { margin-bottom: 0; }
+    .sim-alert { border: 1px solid #d9e3eb; border-radius: 8px; padding: 12px; background: #f7fafc; font-size: .92rem; }
+    .sim-link-button { display: inline-block; margin: 4px 0 12px; border-radius: 6px; padding: 9px 13px; background: #3156a6; color: #fff; font-size: .87rem; font-weight: 750; }
+    .sim-invoice { display: grid; grid-template-columns: 1fr auto; gap: 12px 20px; max-width: 680px; margin: 18px auto; border: 1px solid #d8e0e7; border-radius: 10px; padding: 19px; background: #fff; box-shadow: 0 6px 20px #1422380a; }
+    .sim-invoice h4 { margin: 0 0 4px; font-size: 1rem; }
+    .sim-invoice p { margin: 0; color: #617487; font-size: .88rem; line-height: 1.5; }
+    .sim-invoice .sim-invoice-total { grid-column: 2; grid-row: 1 / span 2; align-self: center; color: #173b57; font-size: 1.15rem; font-weight: 850; text-align: right; }
+    .sim-bank-change { grid-column: 1 / -1; border: 1px solid #eccb94; border-radius: 8px; padding: 12px; background: #fff8eb; color: #654516; font-size: .9rem; line-height: 1.5; }
+    .sim-call, .sim-meeting { display: flex; min-height: 170px; align-items: center; justify-content: center; gap: 22px; margin: 18px; border-radius: 11px; padding: 22px; background: linear-gradient(135deg,#102b40,#1a4a5d); color: #fff; text-align: center; }
+    .sim-avatar { display: grid; width: 72px; height: 72px; flex: 0 0 auto; place-items: center; border: 2px solid #6be3ba; border-radius: 50%; background: #23465d; color: #dff8ef; font-size: 1.4rem; font-weight: 850; }
+    .sim-call p, .sim-meeting p { margin: 4px 0; color: #dce7f2; line-height: 1.5; }
+    .sim-call-status { display: inline-flex; gap: 7px; align-items: center; margin-top: 8px; color: #a7e8d2; font-size: .83rem; font-weight: 750; }
+    .sim-call-status::before { width: 8px; height: 8px; border-radius: 50%; background: #6be3ba; content: ""; }
+    .sim-meeting { flex-direction: column; gap: 12px; min-height: 210px; }
+    .sim-meeting-tile { display: flex; width: min(340px,100%); align-items: center; gap: 14px; border: 1px solid #527084; border-radius: 10px; padding: 12px; background: #173b57; text-align: left; }
+    .sim-meeting-tile .sim-avatar { width: 52px; height: 52px; font-size: 1rem; }
+    .sim-meeting-controls { color: #b9d1df; font-size: .8rem; }
     .challenge-top { display: flex; align-items: center; justify-content: space-between; gap: 14px; margin-bottom: 20px; }
     .scenario-count { margin: 0; color: var(--muted); font-size: .9rem; font-weight: 750; }
     .progress-track { width: min(210px, 46%); height: 8px; overflow: hidden; border-radius: 999px; background: #e4edf3; }
@@ -97,6 +134,23 @@
     .scenario-actions .button-secondary:hover { background: #f2f6f9; }
     .steps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
     .step-number { display: block; margin-bottom: 12px; color: #168466; font-size: 2rem; font-weight: 850; }
+    .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 26px; align-items: stretch; }
+    .about-note { border-radius: 18px; padding: 28px; background: #0e2a40; color: white; }
+    .about-note p { margin: 0; color: #d5e6ef; font-size: 1.08rem; line-height: 1.75; }
+    .resource-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+    .resource-card { display: flex; align-items: center; justify-content: space-between; gap: 14px; text-decoration: none; transition: transform .16s ease, box-shadow .16s ease; }
+    .resource-card:hover { transform: translateY(-2px); box-shadow: 0 14px 28px #15283d14; }
+    .resource-card strong { display: block; margin-bottom: 5px; }
+    .resource-card span { color: var(--muted); font-size: .9rem; line-height: 1.5; }
+    .resource-arrow { flex: 0 0 auto; color: var(--teal-dark); font-size: 1.3rem; font-weight: 850; }
+    .tips-list { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 12px 24px; margin: 0; padding: 0; list-style: none; }
+    .tips-list li { position: relative; padding-left: 26px; color: #344a5e; line-height: 1.55; }
+    .tips-list li::before { position: absolute; left: 0; color: #168466; font-weight: 900; content: "✓"; }
+    .score-view { border: 1px solid #dce6f0; border-radius: 22px; padding: clamp(24px, 5vw, 48px); background: linear-gradient(145deg,#fff,#edf6f5); text-align: center; }
+    .score-view[hidden] { display: none; }
+    .score-number { margin: 10px 0; color: #126b57; font-size: clamp(3rem, 9vw, 5.2rem); font-weight: 900; letter-spacing: -.06em; }
+    .score-feedback { max-width: 600px; margin: 0 auto 20px; color: var(--muted); line-height: 1.7; }
+    .scenario-view[hidden] { display: none; }
     .callout { display: flex; align-items: center; justify-content: space-between; gap: 28px; border-radius: 20px; padding: clamp(24px, 5vw, 42px); background: #0e2a40; color: #fff; }
     .callout h2 { max-width: 680px; }
     .callout p { max-width: 730px; margin-bottom: 0; color: #d5e6ef; line-height: 1.7; }
@@ -104,12 +158,17 @@
     footer { padding-block: 28px; background: var(--navy); color: #c4d1de; font-size: .88rem; }
     footer p { margin: 12px 0 0; line-height: 1.65; }
     footer a { color: #a9e8d2; }
+    .footer-nav { display: flex; flex-wrap: wrap; gap: 10px 20px; margin-top: 16px; }
+    .footer-nav a { color: #e4f1f5; text-decoration-thickness: 1px; text-underline-offset: 3px; }
     .skip-link { position: absolute; z-index: 10; top: 8px; left: 8px; transform: translateY(-150%); border-radius: 6px; padding: 10px 14px; background: #fff; color: var(--navy); }
     .skip-link:focus { transform: translateY(0); }
 
     @media (max-width: 760px) {
       .grid, .steps { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .callout { align-items: flex-start; flex-direction: column; }
+      .hero-inner { grid-template-columns: 1fr; }
+      .hero-art { width: min(300px, 75vw); justify-self: center; }
+      .about-grid { grid-template-columns: 1fr; }
     }
     @media (max-width: 560px) {
       .wrap { width: min(100% - 36px, 1120px); }
@@ -118,9 +177,11 @@
       .nav-links a { font-size: .86rem; }
       .nav-links .nav-cta { padding: 7px 10px; }
       .hero-inner { padding-block: 64px; }
+      .hero-art { width: min(250px, 70vw); }
       .hero-actions { align-items: stretch; flex-direction: column; }
       .hero-actions .button { width: 100%; }
       .grid, .steps { grid-template-columns: 1fr; }
+      .resource-grid, .tips-list { grid-template-columns: 1fr; }
       .card { padding: 21px; }
       .challenge-top { align-items: flex-start; flex-direction: column; }
       .progress-track { width: 100%; }
@@ -128,6 +189,10 @@
       .scenario-actions .button { width: 100%; }
       .risk-list { gap: 7px; }
       .risk-list li { font-size: .82rem; }
+      .sim-call { flex-direction: column; gap: 12px; }
+      .sim-invoice { grid-template-columns: 1fr; }
+      .sim-invoice .sim-invoice-total { grid-column: 1; grid-row: auto; text-align: left; }
+      .sim-bank-change { grid-column: 1; }
     }
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; }
@@ -138,28 +203,57 @@
   <a class="skip-link" href="#main">Skip to content</a>
   <header class="site-header">
     <nav class="nav wrap" aria-label="Main navigation">
-      <a class="logo" href="index.html">Fraud<span>Wise</span> <small>CANADA</small></a>
+      <a class="logo" href="#home" aria-label="FraudWise Canada home">Fraud<span>Wise</span> <small>CANADA</small></a>
       <div class="nav-links">
+        <a href="#home" aria-current="page">Home</a>
         <a href="#what-we-do">What We Do</a>
-        <a href="#services">Our Services</a>
-        <a href="#challenge" class="nav-cta">Test Your Fraud Awareness</a>
+        <a href="#services">Training Programs</a>
+        <a href="#challenge">Fraud Awareness Challenge</a>
+        <a href="#about">About</a>
         <a href="contact.html">Contact</a>
       </div>
     </nav>
   </header>
   <main id="main">
-    <section class="hero">
+    <section class="hero" id="home">
       <div class="hero-inner wrap">
-        <p class="eyebrow">Practical fraud awareness for Canadian small businesses</p>
-        <h1>Build a team that knows when to <em>pause and verify.</em></h1>
-        <p class="hero-lead">AI is making it easier to imitate familiar voices, create convincing messages and impersonate trusted contacts. Help your employees respond with confidence, clear verification steps and sensible payment controls.</p>
-        <div class="hero-actions">
-          <a class="button" href="#challenge">Test Your Fraud Awareness <span aria-hidden="true">→</span></a>
-          <a class="button button-secondary" href="#what-we-do">Why awareness matters</a>
+        <div>
+          <p class="eyebrow">Practical fraud awareness for Canadian small businesses</p>
+          <h1>AI Scams Are Getting Smarter. <em>Is Your Business Prepared?</em></h1>
+          <p class="hero-lead">Artificial intelligence is changing how fraudsters target Canadian businesses. From cloned voices to convincing fraudulent invoices, today's scams can be difficult to recognize. FraudWise Canada helps businesses explore these threats and learn practical ways to respond.</p>
+          <div class="hero-actions">
+            <a class="button" href="#challenge">Test Your Fraud Awareness <span aria-hidden="true">→</span></a>
+            <a class="button button-secondary" href="#services">Explore Planned Training Programs</a>
+          </div>
+          <p class="hero-note">Free educational demonstrations · No account, payment or personal information required</p>
         </div>
-        <p class="hero-note">Free educational prototype · No account, payment or personal information required</p>
+        <svg class="hero-art" viewBox="0 0 420 360" role="img" aria-labelledby="hero-art-title hero-art-desc">
+          <title id="hero-art-title">A shield protecting a connected business network</title>
+          <desc id="hero-art-desc">Abstract teal and blue security illustration, with no external image downloads.</desc>
+          <defs>
+            <linearGradient id="shield-fill" x1="0" x2="1" y1="0" y2="1"><stop stop-color="#6be3ba"/><stop offset="1" stop-color="#2aa9a2"/></linearGradient>
+            <radialGradient id="glow"><stop stop-color="#75e2bf" stop-opacity=".35"/><stop offset="1" stop-color="#75e2bf" stop-opacity="0"/></radialGradient>
+          </defs>
+          <circle cx="220" cy="174" r="152" fill="url(#glow)"/>
+          <circle cx="220" cy="174" r="120" fill="none" stroke="#8bdcc9" stroke-opacity=".22" stroke-width="1.5" stroke-dasharray="4 10"/>
+          <g fill="none" stroke="#9de8d1" stroke-opacity=".55" stroke-width="2">
+            <path d="M75 110 145 145M340 92 286 136M78 256 146 222M350 270 287 225"/>
+            <circle cx="75" cy="110" r="7" fill="#6be3ba"/><circle cx="340" cy="92" r="7" fill="#6be3ba"/>
+            <circle cx="78" cy="256" r="7" fill="#6be3ba"/><circle cx="350" cy="270" r="7" fill="#6be3ba"/>
+          </g>
+          <path d="M220 68 304 99v69c0 59-34 102-84 128-50-26-84-69-84-128V99l84-31Z" fill="#0c2539" stroke="#75e2bf" stroke-width="3"/>
+          <path d="M220 88 284 112v56c0 44-24 77-64 101-40-24-64-57-64-101v-56l64-24Z" fill="url(#shield-fill)" fill-opacity=".2"/>
+          <path d="m187 178 22 22 46-51" fill="none" stroke="#9ff1d7" stroke-linecap="round" stroke-linejoin="round" stroke-width="11"/>
+          <circle cx="220" cy="174" r="78" fill="none" stroke="#75e2bf" stroke-opacity=".22" stroke-width="1.5"/>
+        </svg>
       </div>
     </section>
+    <aside class="prototype-strip" aria-label="Educational prototype status">
+      <div class="wrap prototype-strip-inner">
+        <span class="status-icon" aria-hidden="true">i</span>
+        <p><strong>Educational prototype</strong>FraudWise Canada is currently an educational prototype. Our interactive fraud awareness scenarios are available for demonstration purposes. Structured training courses and paid services are in development and are not yet available.</p>
+      </div>
+    </aside>
 
     <section class="section" id="what-we-do">
       <div class="wrap">
@@ -200,39 +294,46 @@
       <div class="wrap">
         <div class="section-heading">
           <p class="eyebrow">Our Services</p>
+          <span class="pill">Planned Training Programs</span>
           <h2>Planned training for the situations teams actually face.</h2>
           <p class="section-intro">These are planned training offerings, not currently available paid courses. Each is intended to turn awareness into practical, repeatable workplace habits.</p>
         </div>
         <div class="grid">
           <article class="card service-card">
+            <span class="service-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3 20 6v5c0 5-3 8-8 10-5-2-8-5-8-10V6l8-3Z"/><path d="m8.5 12 2.2 2.2 4.8-5"/></svg></span>
             <h3>AI Fraud Awareness Training</h3>
             <p>Understand modern AI-powered scams and how criminals may target businesses and their employees.</p>
-            <span class="pill">Planned offering</span>
+            <span class="pill service-label">Planned training program</span>
           </article>
           <article class="card service-card">
+            <span class="service-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 13v-2a8 8 0 0 1 16 0v2"/><rect x="3" y="12" width="4" height="7" rx="2"/><rect x="17" y="12" width="4" height="7" rx="2"/><path d="M17 19c-1 2-3 2-5 2"/></svg></span>
             <h3>Voice Cloning &amp; Deepfake Awareness</h3>
             <p>Learn how AI can imitate executives, employees and other trusted contacts—and how to verify identity independently.</p>
-            <span class="pill">Planned offering</span>
+            <span class="pill service-label">Planned training program</span>
           </article>
           <article class="card service-card">
+            <span class="service-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m4 7 8 6 8-6M7 10l-2 2m12-2 2 2"/></svg></span>
             <h3>Phishing &amp; Email Security</h3>
             <p>Recognize suspicious emails, malicious links, credential prompts and attempts to impersonate familiar people or services.</p>
-            <span class="pill">Planned offering</span>
+            <span class="pill service-label">Planned training program</span>
           </article>
           <article class="card service-card">
+            <span class="service-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 4h16v16H4z"/><path d="M8 8h8M8 12h4"/><circle cx="16" cy="16" r="3"/><path d="M16 14v4m-2-2h4"/></svg></span>
             <h3>Invoice &amp; Payment Fraud Prevention</h3>
             <p>Protect payment workflows against fraudulent invoices, changed banking details and unauthorized transfer requests.</p>
-            <span class="pill">Planned offering</span>
+            <span class="pill service-label">Planned training program</span>
           </article>
           <article class="card service-card">
+            <span class="service-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="9" cy="8" r="3"/><path d="M3 19a6 6 0 0 1 12 0"/><path d="M16 5a3 3 0 0 1 0 6m2 3a5 5 0 0 1 3 5"/></svg></span>
             <h3>Employee Cybersecurity Training</h3>
             <p>Build safer workplace habits with clear reporting paths, verification steps and everyday account-security practices.</p>
-            <span class="pill">Planned offering</span>
+            <span class="pill service-label">Planned training program</span>
           </article>
           <article class="card service-card">
+            <span class="service-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8m-4-4v4"/><path d="m9 10 2 2 4-4"/></svg></span>
             <h3>Interactive Fraud Simulations</h3>
             <p>Practise responding to realistic workplace scams in a supportive learning environment, then discuss safer next steps.</p>
-            <span class="pill">Planned offering</span>
+            <span class="pill service-label">Planned training program</span>
           </article>
         </div>
       </div>
@@ -242,32 +343,42 @@
       <div class="wrap">
         <div class="section-title-row">
           <div class="section-heading">
-            <p class="eyebrow">Interactive awareness check</p>
-            <h2>Could Your Business Recognize an AI Scam?</h2>
-            <p class="section-intro">Choose what you would do in each workplace situation. You will get immediate feedback and a practical verification tip. There is no score—this is a chance to practise.</p>
+            <p class="eyebrow">Fraud Awareness Challenge</p>
+            <h2 id="challenge-heading">Practise a safer response to five realistic requests.</h2>
+            <p class="section-intro">These fictional training simulations help you practise what to do when a request feels unusual. Choose a response to get clear feedback, learn why it is safe or risky, and review a practical verification tip.</p>
           </div>
         </div>
-        <div class="challenge-panel" aria-labelledby="scenario-title">
-          <div class="challenge-top">
-            <p class="scenario-count" id="scenario-count" aria-live="polite">Scenario 1 of 5</p>
-            <div class="progress-track" role="progressbar" id="progress" aria-label="Scenario progress" aria-valuemin="1" aria-valuemax="5" aria-valuenow="1">
-              <div class="progress-fill" id="progress-fill"></div>
+        <div class="challenge-panel" aria-labelledby="challenge-heading">
+          <div class="scenario-view" id="scenario-view">
+            <div class="challenge-top">
+              <p class="scenario-count" id="scenario-count" aria-live="polite">Scenario 1 of 5</p>
+              <div class="progress-track" role="progressbar" id="progress" aria-label="Scenario progress" aria-valuemin="1" aria-valuemax="5" aria-valuenow="1">
+                <div class="progress-fill" id="progress-fill"></div>
+              </div>
+            </div>
+            <h3 class="scenario-title" id="scenario-title" tabindex="-1"></h3>
+            <p class="scenario-context" id="scenario-context"></p>
+            <div class="simulation" id="simulation" aria-label="Fictional training simulation"></div>
+            <blockquote class="scenario-quote" id="scenario-quote"></blockquote>
+            <p class="answer-prompt">What is the safest next step?</p>
+            <div class="choices" id="choices" role="group" aria-label="Choose a response"></div>
+            <div class="feedback" id="feedback" role="status" aria-live="polite" hidden>
+              <strong id="feedback-heading"></strong>
+              <p id="feedback-detail"></p>
+              <p><strong>Practical tip:</strong> <span id="feedback-tip"></span></p>
+            </div>
+            <div class="scenario-actions">
+              <button class="button button-secondary" id="reset-scenario" type="button">Reset scenario</button>
+              <button class="button" id="next-scenario" type="button" disabled>Next scenario <span aria-hidden="true">→</span></button>
             </div>
           </div>
-          <h3 class="scenario-title" id="scenario-title"></h3>
-          <p class="scenario-context" id="scenario-context"></p>
-          <blockquote class="scenario-quote" id="scenario-quote"></blockquote>
-          <p class="answer-prompt">What is the safest next step?</p>
-          <div class="choices" id="choices" role="group" aria-label="Choose a response"></div>
-          <div class="feedback" id="feedback" role="status" aria-live="polite" hidden>
-            <strong id="feedback-heading"></strong>
-            <p id="feedback-detail"></p>
-            <p><strong>Practical tip:</strong> <span id="feedback-tip"></span></p>
-          </div>
-          <div class="scenario-actions">
-            <button class="button button-secondary" id="reset-scenario" type="button">Reset scenario</button>
-            <button class="button" id="next-scenario" type="button">Next scenario <span aria-hidden="true">→</span></button>
-          </div>
+          <section class="score-view" id="score-view" role="region" hidden tabindex="-1" aria-labelledby="score-title">
+            <p class="eyebrow">Challenge complete</p>
+            <h3 id="score-title">Your awareness check</h3>
+            <p class="score-number" id="score-number"></p>
+            <p class="score-feedback" id="score-feedback" aria-live="polite"></p>
+            <button class="button" id="restart-challenge" type="button">Restart all scenarios <span aria-hidden="true">↻</span></button>
+          </section>
         </div>
       </div>
     </section>
@@ -275,14 +386,58 @@
     <section class="section section-tint">
       <div class="wrap">
         <div class="section-heading">
-          <p class="eyebrow">A useful starting point</p>
-          <h2>From realistic example to repeatable action.</h2>
+          <p class="eyebrow">How FraudWise Canada Can Help</p>
+          <h2>From understanding a threat to building safer habits.</h2>
         </div>
         <div class="steps">
-          <article class="card"><span class="step-number">01</span><h3>See a familiar situation</h3><p>Explore scenarios inspired by common workplace requests, without needing technical expertise.</p></article>
-          <article class="card"><span class="step-number">02</span><h3>Choose how to respond</h3><p>Consider the pressure, the request and what your organization's normal process requires.</p></article>
-          <article class="card"><span class="step-number">03</span><h3>Practise a safe procedure</h3><p>Take away simple habits like an independent callback, a second approval or reporting a suspicious message.</p></article>
+          <article class="card"><span class="step-number">01</span><h3>Understand the Threat</h3><p>Learn how AI-powered fraud and impersonation techniques are evolving.</p></article>
+          <article class="card"><span class="step-number">02</span><h3>Practise Your Response</h3><p>Explore interactive workplace fraud scenarios and learn how to respond safely.</p></article>
+          <article class="card"><span class="step-number">03</span><h3>Build Safer Habits</h3><p>Apply practical verification procedures, payment controls and fraud awareness techniques.</p></article>
         </div>
+        <p class="section-intro" style="margin-top:22px">The interactive demonstrations are available to explore now. Structured training programs are planned and are not yet available.</p>
+      </div>
+    </section>
+
+    <section class="section" id="about">
+      <div class="wrap about-grid">
+        <div class="section-heading">
+          <p class="eyebrow">About FraudWise Canada</p>
+          <h2>Practical education, made for small-business teams.</h2>
+          <p class="section-intro">Our mission is to make AI fraud awareness accessible, understandable and practical for Canadian small businesses.</p>
+          <p class="section-intro" style="margin-top:16px">Small businesses may not have dedicated cybersecurity teams, making employee awareness and strong verification procedures particularly important. FraudWise Canada focuses on practical education rather than technical complexity—clear steps people can use in everyday work.</p>
+        </div>
+        <aside class="about-note">
+          <p>Every example on this site is fictional and designed for education. The aim is to practise pausing, checking through an independent channel and following the right internal process—not to make anyone responsible for detecting every sophisticated scam.</p>
+        </aside>
+      </div>
+    </section>
+
+    <section class="section section-tint" id="resources">
+      <div class="wrap">
+        <div class="section-heading">
+          <p class="eyebrow">Independent information</p>
+          <h2>Trusted Canadian Fraud Prevention Resources</h2>
+          <p class="section-intro">These independent government resources provide additional cybersecurity and fraud-prevention information. FraudWise Canada is not affiliated with or endorsed by either organization.</p>
+        </div>
+        <div class="resource-grid">
+          <a class="card resource-card" href="https://www.cyber.gc.ca/" target="_blank" rel="noopener noreferrer">
+            <span><strong>Canadian Centre for Cyber Security</strong><span>Cybersecurity guidance and alerts from the Government of Canada.</span></span><span class="resource-arrow" aria-hidden="true">↗</span>
+          </a>
+          <a class="card resource-card" href="https://antifraudcentre-centreantifraude.ca/" target="_blank" rel="noopener noreferrer">
+            <span><strong>Canadian Anti-Fraud Centre</strong><span>Fraud awareness information and reporting guidance for Canadians.</span></span><span class="resource-arrow" aria-hidden="true">↗</span>
+          </a>
+        </div>
+        <div class="section-heading" style="margin:38px 0 18px">
+          <h3>Practical habits that help reduce risk</h3>
+        </div>
+        <ul class="tips-list">
+          <li>Independently verify unexpected payment requests.</li>
+          <li>Never rely solely on a familiar voice to authorize financial transactions.</li>
+          <li>Confirm banking changes using previously verified contact information.</li>
+          <li>Use multifactor authentication wherever it is available.</li>
+          <li>Establish clear payment approval procedures.</li>
+          <li>Report suspicious messages using your organization's approved process.</li>
+        </ul>
       </div>
     </section>
 
@@ -301,15 +456,20 @@
   </main>
   <footer>
     <div class="wrap">
-      <strong>FraudWise Canada</strong> · Educational prototype
+      <strong>FraudWise Canada</strong> · Early-stage educational prototype
+      <nav class="footer-nav" aria-label="Footer navigation">
+        <a href="#home">Home</a><a href="#what-we-do">What We Do</a><a href="#services">Training Programs</a><a href="#challenge">Fraud Awareness Challenge</a><a href="#about">About</a><a href="contact.html">Contact</a>
+      </nav>
+      <p>FraudWise Canada is currently an educational prototype. Interactive fraud awareness scenarios are available for demonstration purposes. Structured training courses and paid services are in development and are not yet available.</p>
       <p>Training can reduce risk but cannot guarantee prevention of fraud or financial loss. Independently verify payment instructions and follow your organization's controls. This demonstration is not a certification or a substitute for professional security advice.</p>
-      <p>Further reading: <a href="https://www.cyber.gc.ca/" target="_blank" rel="noopener noreferrer">Canadian Centre for Cyber Security</a> · <a href="https://antifraudcentre-centreantifraude.ca/" target="_blank" rel="noopener noreferrer">Canadian Anti-Fraud Centre</a> · <a href="contact.html">Contact</a></p>
+      <p><a href="https://www.cyber.gc.ca/" target="_blank" rel="noopener noreferrer">Canadian Centre for Cyber Security</a> · <a href="https://antifraudcentre-centreantifraude.ca/" target="_blank" rel="noopener noreferrer">Canadian Anti-Fraud Centre</a> · <a href="mailto:dextermartin.bookkeeping@gmail.com">dextermartin.bookkeeping@gmail.com</a></p>
     </div>
   </footer>
   <script>
     const scenarios = [
       {
         title: "The CEO Voice Clone",
+        visual: "voice",
         context: "An employee receives an urgent phone call that sounds like the company CEO. The caller says a payment cannot wait.",
         quote: "“I need you to send $8,000 to this new supplier account right now. I can't talk long, and please don't call me back.”",
         answers: [
@@ -321,6 +481,7 @@
       },
       {
         title: "The Fake Invoice",
+        visual: "invoice",
         context: "A regular supplier emails an invoice that looks normal, but its bank account details have unexpectedly changed.",
         quote: "“We've updated our banking information. Please use the new account below for today's payment. Our office is busy, so email confirmation is fine.”",
         answers: [
@@ -333,6 +494,7 @@
       },
       {
         title: "The Phishing Email",
+        visual: "phishing",
         context: "An employee receives a polished Microsoft 365 security alert warning that their account will be locked unless they act now.",
         quote: "“Unusual sign-in detected. Verify your account immediately to prevent suspension.” The message includes a button labelled “Review activity.”",
         answers: [
@@ -344,6 +506,7 @@
       },
       {
         title: "The Deepfake Video Call",
+        visual: "video",
         context: "A caller on a video meeting appears to be a company executive and requests confidential financial information before a deal closes.",
         quote: "“I need the latest payroll and account details right away. Keep this between us until the announcement.”",
         answers: [
@@ -356,6 +519,7 @@
       },
       {
         title: "The Payroll Change Scam",
+        visual: "payroll",
         context: "An employee receives an apparent request from a colleague to change another employee's direct deposit details before payroll closes.",
         quote: "“I'm away from my desk and can't log in. Please update Jordan's direct deposit to this new account today. I'll explain later.”",
         answers: [
@@ -369,6 +533,7 @@
 
     const title = document.getElementById("scenario-title");
     const context = document.getElementById("scenario-context");
+    const simulation = document.getElementById("simulation");
     const quote = document.getElementById("scenario-quote");
     const choices = document.getElementById("choices");
     const count = document.getElementById("scenario-count");
@@ -380,20 +545,49 @@
     const feedbackTip = document.getElementById("feedback-tip");
     const resetButton = document.getElementById("reset-scenario");
     const nextButton = document.getElementById("next-scenario");
+    const scenarioView = document.getElementById("scenario-view");
+    const scoreView = document.getElementById("score-view");
+    const scoreNumber = document.getElementById("score-number");
+    const scoreFeedback = document.getElementById("score-feedback");
+    const restartButton = document.getElementById("restart-challenge");
     let currentScenario = 0;
     let answered = false;
+    const results = Array(scenarios.length).fill(null);
+
+    function renderSimulation(type) {
+      const simulations = {
+        voice: `<div class="simulation-label">Training simulation · Fictional call interface</div>
+          <div class="sim-call"><div class="sim-avatar" aria-hidden="true">EP</div><div><strong>Elena Park · CEO</strong><p>Birchline Studio · Incoming call</p><p class="sim-call-status">Connected · Voice not independently verified</p><p style="margin-top:12px">“Please send CAD $8,000 to the new supplier account now.”</p></div></div>`,
+        invoice: `<div class="simulation-label">Training simulation · Fictional supplier invoice</div>
+          <div class="sim-invoice"><div><h4>Harbourview Office Supply</h4><p>Invoice HV-2048 · Example only<br>Bill to: Birchline Studio</p></div><p class="sim-invoice-total">CAD $2,480.00</p>
+            <div class="sim-bank-change"><strong>Payment details changed</strong><br>New account: ending •• 0042 · Transit 00000 · Institution 000<br>“Please use these updated details for today's payment. Email confirmation is fine.”</div>
+          </div>`,
+        phishing: `<div class="simulation-label">Training simulation · Fictional Microsoft 365 security email</div>
+          <div class="sim-email"><div class="sim-email-head"><span class="sim-mail-icon" aria-hidden="true">M</span><span><strong>Microsoft 365 Security</strong><small>Account notification · example only</small></span></div>
+            <div class="sim-email-body"><p><strong>Unusual sign-in detected</strong></p><p>Your account may be suspended unless you review this activity immediately.</p><div class="sim-alert"><p><strong>Sign-in alert</strong></p><p>We noticed activity that may need your attention. Verify now to prevent account restrictions.</p><span class="sim-link-button" aria-hidden="true">Review activity</span><p class="sim-meta">This is a fictional example. No link is active and no credentials are collected.</p></div></div>
+          </div>`,
+        video: `<div class="simulation-label">Training simulation · Fictional video meeting</div>
+          <div class="sim-meeting"><span class="sim-meeting-controls">Birchline Studio · Finance review · 2 participants</span><div class="sim-meeting-tile"><span class="sim-avatar" aria-hidden="true">EP</span><span><strong>Elena Park · Executive</strong><p>“Send the payroll and account details now. Keep this between us.”</p></span></div><span class="sim-meeting-controls">Fictional interface · No live video</span></div>`,
+        payroll: `<div class="simulation-label">Training simulation · Fictional payroll email</div>
+          <div class="sim-email"><div class="sim-email-head"><span class="sim-mail-icon" aria-hidden="true">B</span><span><strong>Morgan Ellis · People Operations</strong><small>To: Payroll administrator · Example only</small></span></div>
+            <div class="sim-email-body"><p><strong>Subject: Direct deposit update before payroll closes</strong></p><p>I'm away from my desk and can't log in. Please change Avery Chen's direct deposit details to the new account today. I'll explain later.</p><p class="sim-meta">The email and employee details are fictional. This page does not process payroll or banking changes.</p></div>
+          </div>`
+      };
+      return simulations[type];
+    }
 
     function renderScenario() {
       const scenario = scenarios[currentScenario];
       title.textContent = scenario.title;
       context.textContent = scenario.context;
+      simulation.innerHTML = renderSimulation(scenario.visual);
       quote.textContent = scenario.quote;
       count.textContent = `Scenario ${currentScenario + 1} of ${scenarios.length}`;
       progress.setAttribute("aria-valuenow", String(currentScenario + 1));
+      progress.setAttribute("aria-valuetext", `Scenario ${currentScenario + 1} of ${scenarios.length}`);
       progressFill.style.width = `${((currentScenario + 1) / scenarios.length) * 100}%`;
-      nextButton.innerHTML = currentScenario === scenarios.length - 1
-        ? 'Start again <span aria-hidden="true">↻</span>'
-        : 'Next scenario <span aria-hidden="true">→</span>';
+      nextButton.textContent = currentScenario === scenarios.length - 1 ? "See your results" : "Next scenario";
+      nextButton.disabled = true;
       choices.replaceChildren();
       scenario.answers.forEach((answer, index) => {
         const button = document.createElement("button");
@@ -404,6 +598,8 @@
         choices.append(button);
       });
       answered = false;
+      scenarioView.hidden = false;
+      scoreView.hidden = true;
       feedback.hidden = true;
       feedback.className = "feedback";
       feedbackHeading.textContent = "";
@@ -414,6 +610,7 @@
     function selectAnswer(selectedButton, answer) {
       if (answered) return;
       answered = true;
+      results[currentScenario] = answer.safe;
       choices.querySelectorAll("button").forEach(button => { button.disabled = true; });
       feedback.className = `feedback ${answer.safe ? "good" : "bad"}`;
       feedbackHeading.textContent = answer.safe ? "That's the safer choice." : "That response carries risk.";
@@ -421,15 +618,46 @@
       feedbackTip.textContent = scenarios[currentScenario].tip;
       feedback.hidden = false;
       selectedButton.setAttribute("aria-pressed", "true");
+      nextButton.disabled = false;
     }
 
-    resetButton.addEventListener("click", renderScenario);
-    nextButton.addEventListener("click", () => {
-      currentScenario = (currentScenario + 1) % scenarios.length;
+    function showResults() {
+      const score = results.filter(Boolean).length;
+      scoreNumber.textContent = `${score} / ${scenarios.length}`;
+      if (score <= 2) {
+        scoreFeedback.textContent = "You have a useful starting point. Revisit the scenarios and focus on independent verification, established approval steps and pausing before acting under pressure.";
+      } else if (score <= 4) {
+        scoreFeedback.textContent = "You are building strong awareness habits. Review any scenarios that felt uncertain and make sure your workplace has clear, trusted ways to verify unusual requests.";
+      } else {
+        scoreFeedback.textContent = "You chose the safer response in every scenario. Keep practising these habits and make sure verification and payment controls are clear across your team.";
+      }
+      count.textContent = "Challenge complete";
+      scenarioView.hidden = true;
+      scoreView.hidden = false;
+      scoreView.focus();
+    }
+
+    resetButton.addEventListener("click", () => {
+      results[currentScenario] = null;
       renderScenario();
-      title.focus?.();
+      title.focus();
     });
-    title.tabIndex = -1;
+    nextButton.addEventListener("click", () => {
+      if (!answered) return;
+      if (currentScenario === scenarios.length - 1) {
+        showResults();
+        return;
+      }
+      currentScenario += 1;
+      renderScenario();
+      title.focus();
+    });
+    restartButton.addEventListener("click", () => {
+      results.fill(null);
+      currentScenario = 0;
+      renderScenario();
+      title.focus();
+    });
     renderScenario();
   </script>
 </body>
